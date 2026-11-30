@@ -1,9 +1,13 @@
 package com.msb.controller
 
+import jakarta.servlet.http.HttpServletRequest
+import jakarta.servlet.http.HttpServletResponse
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
+import java.util.Arrays
 
 @Controller
 class MyController {
@@ -30,6 +34,28 @@ class MyController {
     @RequestMapping("/test3", headers = ["Cookie"])
     fun test3(): String {
         println("test3 控制单元被访问>>>")
+        return "/first.jsp"
+    }
+
+    @PostMapping("/testform")
+    fun testform(req: HttpServletRequest, resp: HttpServletResponse): String {
+        val uname = req.getParameter("uname")
+        val pwd = req.getParameter("pwd")
+        val sex = req.getParameter("sex")
+        val hobby = req.getParameterValues("hobby")
+        println("uname: $uname, pwd: $pwd, sex: $sex, hobby: ${hobby.contentToString()}")
+
+        return "/first.jsp"
+    }
+
+    @PostMapping("/testform2")
+    fun testform2(
+        @RequestParam("uname") uname: String,
+        @RequestParam("age") age: String,
+        @RequestParam("sex") sex: String,
+        @RequestParam("hobby") hobby: Array<String>?
+    ): String {
+        println("uname: $uname, age: $age, sex: $sex, hobby: ${hobby.contentToString()}")
         return "/first.jsp"
     }
 }

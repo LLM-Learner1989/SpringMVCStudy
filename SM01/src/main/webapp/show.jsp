@@ -5,12 +5,12 @@
 </head>
 <body>
     <%--定义表单--%>
-    <form action="testform" method="post">
+    <form action="testform2" method="post">
         <p>
             用户名：<input type="text" name="uname">
         </p>
         <p>
-            密码：<input type="password" name="pwd">
+            年龄：<input type="text" name="age">
         </p>
         <p>
             性别：

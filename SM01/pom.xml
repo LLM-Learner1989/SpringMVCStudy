@@ -105,6 +105,7 @@
         </dependencies>
         <configuration>
           <jvmTarget>${maven.compiler.target}</jvmTarget>
+          <paramNames>true</paramNames>
           <compilerPlugins>
             <plugin>spring</plugin>
           </compilerPlugins>
