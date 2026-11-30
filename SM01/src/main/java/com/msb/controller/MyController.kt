@@ -1,5 +1,6 @@
 package com.msb.controller
 
+import com.msb.pojo.User
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.stereotype.Controller
@@ -50,12 +51,18 @@ class MyController {
 
     @PostMapping("/testform2")
     fun testform2(
-        @RequestParam("uname") uname: String,
+        @RequestParam("uname") name: String,
         @RequestParam("age") age: String,
         @RequestParam("sex") sex: String,
         @RequestParam("hobby") hobby: Array<String>?
     ): String {
-        println("uname: $uname, age: $age, sex: $sex, hobby: ${hobby.contentToString()}")
+        println("uname: $name, age: $age, sex: $sex, hobby: ${hobby.contentToString()}")
+        return "/first.jsp"
+    }
+
+    @PostMapping("/testform3")
+    fun testform3(user: User): String {
+        println(user)
         return "/first.jsp"
     }
 }

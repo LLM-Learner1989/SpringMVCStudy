@@ -5,7 +5,7 @@
 </head>
 <body>
     <%--定义表单--%>
-    <form action="testform2" method="post">
+    <form action="testform3" method="post">
         <p>
             用户名：<input type="text" name="uname">
         </p>
