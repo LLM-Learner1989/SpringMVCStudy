@@ -5,5 +5,6 @@
 </head>
 <body>
 Hi, Bronson Reed!
+从 request 作用域中取值：${requestScope.msg}
 </body>
 </html>

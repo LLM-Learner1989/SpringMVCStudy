@@ -10,8 +10,12 @@ import org.springframework.web.bind.annotation.RequestMapping
 class MyController {
 
     @RequestMapping("/jsp")
-    fun accessJsp(): String {
+    fun accessJsp(map: MutableMap<String, Any>): String {
        // return "/WEB-INF/jsp/first.jsp"
+
+        map["msg"] = "Hi, Holly Shit>>>"
+
+        10 / 0
         return "first"
     }
 
