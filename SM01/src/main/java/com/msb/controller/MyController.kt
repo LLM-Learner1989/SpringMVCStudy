@@ -1,5 +1,6 @@
 package com.msb.controller
 
+import com.msb.pojo.Student
 import com.msb.pojo.User
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
@@ -18,6 +19,12 @@ class MyController {
     @ResponseBody
     fun testResponse(): String {
         return "hello 布朗森.里德"
+    }
+
+    @RequestMapping("/student")
+    @ResponseBody
+    fun testStudent(): Student {
+        return Student(1, "punk")
     }
 
     @RequestMapping("/test")
