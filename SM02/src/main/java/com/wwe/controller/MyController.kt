@@ -1,5 +1,7 @@
 package com.wwe.controller
 
+import jakarta.servlet.http.HttpServletRequest
+import jakarta.servlet.http.HttpServletResponse
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.ExceptionHandler
@@ -36,5 +38,15 @@ class MyController {
     fun test03(): String {
         10 / 0
         return "forward:/index.jsp"
+    }
+
+    @RequestMapping("/t1")
+    fun testForward(req: HttpServletRequest, response: HttpServletResponse) {
+        req.getRequestDispatcher("/forward.jsp").forward(req, response)
+    }
+
+    @RequestMapping("/t2")
+    fun testRedirect(req: HttpServletRequest, response: HttpServletResponse) {
+        response.sendRedirect(req.contextPath + "/direct.jsp")
     }
 }
