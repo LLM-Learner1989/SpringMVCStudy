@@ -45,8 +45,31 @@ class MyController {
         req.getRequestDispatcher("/forward.jsp").forward(req, response)
     }
 
+    @RequestMapping("/t3")
+    fun testForward2(): String {
+        return "forward:/maintainer.jsp"
+    }
+
+    @RequestMapping("/t4")
+    fun testForward3(): String {
+        // Message JSP file [/WEB-INF/jsp/maintainer.jsp.jsp] not found
+        // Message JSP file [/WEB-INF/jsp/forward.jsp.jsp] not found
+        return "/forward.jsp"
+    }
+
     @RequestMapping("/t2")
     fun testRedirect(req: HttpServletRequest, response: HttpServletResponse) {
         response.sendRedirect(req.contextPath + "/direct.jsp")
+    }
+
+    @RequestMapping("/t5")
+    fun testRedirect(): String {
+        return "redirect:/direct.jsp"
+    }
+
+    @RequestMapping("/t6")
+    fun testRedirect1(): String {
+        // Message JSP file [/WEB-INF/jsp/direct.jsp.jsp] not found
+        return "/direct.jsp"
     }
 }
