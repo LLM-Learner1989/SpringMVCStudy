@@ -8,6 +8,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="SM01" />
         <module name="SSM01" />
+        <module name="SM02" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
