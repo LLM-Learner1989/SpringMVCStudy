@@ -18,8 +18,6 @@
 
   <servlet-mapping>
     <servlet-name>springmvc</servlet-name>
-    <!-- / 表示除了 .jsp 以外的请求都可以访问 DispatcherServlet，但是 .jsp 的请求不可以访问 -->
-    <!-- / 表示除了 .jsp 结尾的 uri，其他的 uri 都会触发 DispatcherServlet，都会被拦截。此处不要 /* -->
     <url-pattern>/</url-pattern>
   </servlet-mapping>
 
